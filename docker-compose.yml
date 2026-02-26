@@ -1,0 +1,31 @@
+services:
+  api:
+    build: .
+    container_name: agent-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - rag_data:/app/data
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    container_name: agent-redis
+    ports:
+      - "6379:6379"
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    container_name: agent-ui
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+
+volumes:
+  rag_data:

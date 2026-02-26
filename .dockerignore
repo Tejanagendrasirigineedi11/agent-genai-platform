@@ -1,0 +1,9 @@
+venv
+__pycache__
+*.pyc
+.env
+.git
+.gitignore
+data/faiss.index
+data/meta.json
+data/uploads
